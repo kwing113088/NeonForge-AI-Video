@@ -12,10 +12,6 @@ export async function POST(req: NextRequest) {
     const priceId = priceMap[tier];
     if (!priceId) return NextResponse.json({ error: 'Invalid tier' }, { status: 400 });
 
-    if (tier === 'enterprise') {
-      return NextResponse.json({ url: `mailto:sales@istulsa.info?subject=Enterprise $9,999` });
-    }
-
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
